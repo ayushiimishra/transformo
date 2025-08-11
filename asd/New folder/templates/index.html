@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TransformoDocs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo animate__animated animate__fadeIn">
+                <span class="logo-icon">📚</span>
+                <span class="logo-text">TransformoDocs</span>
+            </div>
+            <div class="header-actions">
+                <button id="vNoteBtn" class="vnote-btn">
+                    <i class="fas fa-note-sticky"></i>
+                    vNote
+                </button>
+            
+                <button class="settings-btn">
+                    <span class="icon">⚙️</span>
+                    <span>Settings</span>
+                </button>
+                <div class="avatar">
+                    <span>👤</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <h1 class="welcome-title animate__animated animate__fadeInUp">Welcome to TransformoDocs</h1>
+
+            <div class="section-header">
+                <h2 class="section-title">My Documents</h2>
+                <div class="controls">
+                    <label for="file-upload" class="create-btn ripple">
+                        <span class="icon">+</span>
+                        <span>Create new</span>
+                        <input type="file" id="file-upload" multiple accept="*/*">
+                    </label>
+                    <div class="view-controls">
+                        <button class="view-btn active" data-view="grid" title="Grid view">
+                            <span class="icon">⊞</span>
+                        </button>
+                        <button class="view-btn" data-view="list" title="List view">
+                            <span class="icon">☰</span>
+                        </button>
+                    </div>
+                    <select class="dropdown">
+                        <option>Most recent</option>
+                        <option>Title</option>
+                        <option>Size</option>
+                        <option>Type</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="notebooks-container grid-view">
+                <!-- Empty state -->
+                <div class="empty-state animate__animated animate__fadeIn">
+                    <div class="empty-icon">📄</div>
+                    <h3>No documents yet</h3>
+                    <p>Upload files or create a new document to get started</p>
+                    <label for="file-upload-empty" class="upload-btn ripple">
+                        <span class="icon">+</span>
+                        <span>Upload files</span>
+                        <input type="file" id="file-upload-empty" multiple accept="*/*">
+                    </label>
+                </div>
+            </div>
+        </main>
+
+        <!-- Upload Preview -->
+        <div class="upload-preview" style="display: none;">
+            <div class="upload-preview-header">
+                <h3>Uploading files</h3>
+                <button class="upload-close">×</button>
+            </div>
+            <div class="upload-list"></div>
+            <div class="upload-actions">
+                <button class="cancel-upload">Cancel</button>
+                <button class="confirm-upload">Upload all</button>
+            </div>
+        </div>
+
+        <!-- Upload Progress -->
+        <div class="upload-progress-container" style="display: none;">
+            <div class="progress-header">
+                <span class="progress-title">Uploading files...</span>
+                <span class="progress-percentage">0%</span>
+            </div>
+            <div class="upload-progress">
+                <div class="progress-bar"></div>
+            </div>
+            <div class="progress-details">
+                <span class="files-count">0/0 files</span>
+                <span class="upload-speed">0 MB/s</span>
+            </div>
+        </div>
+        <button id="aiAssistantBtn" class="ai-assistant-btn">
+            <i class="fas fa-robot"></i>
+            Ask AI Assistant
+        </button>
+        <!-- Toast Notifications -->
+        <div class="toast-container"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

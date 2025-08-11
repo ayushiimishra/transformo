@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TransformoDocs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            color: white;
+        }
+
+        .header {
+            background-color: #111111;
+            padding: 1rem;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #3b82f6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-right: 2rem;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.375rem;
+            background: #333;
+            color: white;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #3b82f6, #10b981);
+        }
+
+        .main-content {
+            display: flex;
+            height: calc(100vh - 64px);
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #111111;
+            padding: 1rem;
+            border-right: 1px solid #333;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .notes-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .notes-list li {
+            padding: 0.5rem;
+            color: #ccc;
+            cursor: pointer;
+            border-radius: 0.375rem;
+        }
+
+        .notes-list li:hover {
+            background: #333;
+        }
+
+        .note-title {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .main-area {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .editor {
+            background: #111111;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .toolbar {
+            padding: 0.5rem;
+            border-bottom: 1px solid #333;
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .tool-btn {
+            padding: 0.5rem;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 0.25rem;
+            min-width: 2rem;
+            text-align: center;
+        }
+
+        .tool-btn:hover {
+            background: #333;
+        }
+
+        .tool-btn.active {
+            background: #3b82f6;
+        }
+
+        .tool-btn.recording {
+            background: #ef4444;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .divider {
+            width: 1px;
+            height: 1.5rem;
+            background: #333;
+            margin: 0 0.5rem;
+        }
+
+        .content-area {
+            min-height: 200px;
+            padding: 1rem;
+            outline: none;
+            color: white;
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .note-card {
+            aspect-ratio: 1/1;
+            background: #111111;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .note-content {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+            word-break: break-word;
+        }
+
+        .note-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #999;
+            font-size: 0.875rem;
+        }
+
+        .delete-btn {
+            padding: 0.25rem 0.75rem;
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            border-radius: 0.25rem;
+        }
+
+        .delete-btn:hover {
+            background: #333;
+        }
+
+        .voice-controls {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .voice-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="logo">TransformoDocs</span>
+        </div>
+        <div class="header-right">
+            <button class="btn">Settings</button>
+            <button class="btn">Share</button>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span>Notes</span>
+            </div>
+            <ul class="notes-list" id="notesList"></ul>
+        </aside>
+
+        <main class="main-area">
+            <button class="btn btn-primary" onclick="showEditor()">Add note</button>
+            
+            <div class="editor" id="editor">
+                <div class="toolbar">
+                    <button class="tool-btn" onclick="execCommand('undo')" title="Undo">↩</button>
+                    <button class="tool-btn" onclick="execCommand('redo')" title="Redo">↪</button>
+                    <div class="divider"></div>
+                    <button class="tool-btn" onclick="formatText('bold')" title="Bold">B</button>
+                    <button class="tool-btn" onclick="formatText('italic')" title="Italic"><i>I</i></button>
+                    <button class="tool-btn" onclick="formatText('underline')" title="Underline"><u>U</u></button>
+                    <div class="divider"></div>
+                    <div class="voice-controls">
+                        <button class="tool-btn voice-btn" id="recordButton" onclick="toggleRecording()" title="Voice Input">
+                            🎤
+                        </button>
+                        <button class="tool-btn voice-btn" onclick="readNote()" title="Read Note">
+                            🔊
+                        </button>
+                    </div>
+                    <div class="divider"></div>
+                    <button class="tool-btn" onclick="saveNote()">Save</button>
+                </div>
+                <div class="content-area" id="contentArea" contenteditable="true"></div>
+            </div>
+
+            <div class="notes-grid" id="notesGrid"></div>
+        </main>
+    </div>
+
+    <script>
+        let notes = [];
+        let recognition = null;
+        let isRecording = false;
+        
+        // Initialize speech recognition
+        function initSpeechRecognition() {
+            if ('webkitSpeechRecognition' in window) {
+                recognition = new webkitSpeechRecognition();
+                recognition.continuous = true;
+                recognition.interimResults = true;
+
+                recognition.onresult = (event) => {
+                    let interimTranscript = '';
+                    let finalTranscript = '';
+
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        const transcript = event.results[i][0].transcript;
+                        if (event.results[i].isFinal) {
+                            finalTranscript += transcript;
+                        } else {
+                            interimTranscript += transcript;
+                        }
+                    }
+
+                    if (finalTranscript) {
+                        const contentArea = document.getElementById('contentArea');
+                        const selection = window.getSelection();
+                        const range = selection.getRangeAt(0);
+                        const textNode = document.createTextNode(finalTranscript + ' ');
+                        range.insertNode(textNode);
+                        range.setStartAfter(textNode);
+                        range.setEndAfter(textNode);
+                        selection.removeAllRanges();
+                        selection.addRange(range);
+                    }
+                };
+
+                recognition.onerror = (event) => {
+                    console.error('Speech recognition error:', event.error);
+                    stopRecording();
+                };
+            } else {
+                alert('Speech recognition is not supported in this browser.');
+            }
+        }
+
+        // Toggle recording state
+        function toggleRecording() {
+            if (!recognition) {
+                initSpeechRecognition();
+            }
+
+            const recordButton = document.getElementById('recordButton');
+            
+            if (!isRecording) {
+                recognition.start();
+                isRecording = true;
+                recordButton.classList.add('recording');
+            } else {
+                stopRecording();
+            }
+        }
+
+        // Stop recording
+        function stopRecording() {
+            if (recognition) {
+                recognition.stop();
+                isRecording = false;
+                document.getElementById('recordButton').classList.remove('recording');
+            }
+        }
+
+        // Read note content
+        function readNote() {
+            const content = document.getElementById('contentArea').innerText;
+            if (content) {
+                const utterance = new SpeechSynthesisUtterance(content);
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function getNoteTitleFromContent(content) {
+            const plainText = content.replace(/<[^>]*>/g, '');
+            const words = plainText.trim().split(/\s+/);
+            return words.slice(0, 2).join(' ') || 'Untitled Note';
+        }
+
+        function updateSidebar() {
+            const notesList = document.getElementById('notesList');
+            notesList.innerHTML = notes.map(note => `
+                <li onclick="focusNote(${note.id})">
+                    <div class="note-title">${note.title}</div>
+                </li>
+            `).join('');
+        }
+
+        function focusNote(id) {
+            const noteElement = document.querySelector(`.note-card[data-id="${id}"]`);
+            if (noteElement) {
+                noteElement.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function showEditor() {
+            document.getElementById('editor').style.display = 'block';
+            document.getElementById('contentArea').focus();
+        }
+
+        function execCommand(command) {
+            document.execCommand(command, false, null);
+        }
+
+        function formatText(command) {
+            document.execCommand(command, false, null);
+            const button = event.target;
+            button.classList.toggle('active');
+        }
+
+        function saveNote() {
+            const content = document.getElementById('contentArea').innerHTML;
+            if (content.trim()) {
+                const note = {
+                    id: Date.now(),
+                    content: content,
+                    date: new Date().toLocaleDateString(),
+                    title: getNoteTitleFromContent(content)
+                };
+                notes.push(note);
+                renderNotes();
+                updateSidebar();
+                document.getElementById('editor').style.display = 'none';
+                document.getElementById('contentArea').innerHTML = '';
+                stopRecording(); // Stop recording if active when saving
+            }
+        }
+
+        function deleteNote(id) {
+            if (confirm('Are you sure you want to delete this note?')) {
+                notes = notes.filter(note => note.id !== id);
+                renderNotes();
+                updateSidebar();
+            }
+        }
+
+        function renderNotes() {
+            const notesGrid = document.getElementById('notesGrid');
+            notesGrid.innerHTML = notes.map(note => `
+                <div class="note-card" data-id="${note.id}">
+                    <div class="note-content">${note.content}</div>
+                    <div class="note-footer">
+                        <span>${note.date}</span>
+                        <div>
+                            <button class="tool-btn" onclick="readNoteContent(${note.id})" title="Read Note">🔊</button>
+                            <button class="delete-btn" onclick="deleteNote(${note.id})">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Read specific note content
+        function readNoteContent(id) {
+            const note = notes.find(n => n.id === id);
+            if (note) {
+                const plainText = note.content.replace(/<[^>]*>/g, '');
+                const utterance = new SpeechSynthesisUtterance(plainText);
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key.toLowerCase()) {
+                    case 'b':
+                        e.preventDefault();
+                        formatText('bold');
+                        break;
+                    case 'i':
+                        e.preventDefault();
+                        formatText('italic');
+                        break;
+                    case 'u':
+                        e.preventDefault();
+                        formatText('underline');
+                        break;
+                }
+            }
+        });
+
+        // Stop recording when editor is closed
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                stopRecording();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+--- Page/Slide 1 ---
+
+UNIVERSITY INSTITUTE OF ENGINEERING AND TECHNOLOGY, PANJAB UNIVERSITY
+5‘ Semester, Biotechnology
+Assignment-3
+(Date of Submission: Before 29 October 2024)
+
+10B.6. Insulation thickness for a furnace wall (Fig. 10B.6). A furnace wall consists of three layers:
+(i) a layer of heat-resistant or refractory brick, (ii) a layer of insulating brick, and (iii) a steel
+plate, 0.25 in. thick, for mechanical protection. Calculate the thickness of each layer of brick to
+give minimum total wall thickness if the heat loss through the wall is to be 5000 Btu/ft? = hr,
+assuming that the layers are in excellent thermal contact. The following information is
+
+available:
+Maximum — Thermal conductivity
+allowable (Btu/hr - ft - F)
+Material temperature at100°F at 2000°F
+Refractory brick 2600°F 18 3.6
+Insulating brick 2000°F 0.9 1.8
+Steel _ 26.1 _
+
+Answer: Refractory brick, 0.39 ft; insulating brick, 0.51 ft.
+
+Steel plate
+
+100°F
+
+Fig. 10B.6. A composite furnace wall.
+
+

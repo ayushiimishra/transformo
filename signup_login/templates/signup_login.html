@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TransformoDocs - Authentication</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0a0b0e;
+            --secondary-bg: #13151a;
+            --accent-color: #2d7fff;
+            --accent-hover: #1e6ef0;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --success-color: #00cf8a;
+            --error-color: #ff4757;
+            --gradient-start: #2d7fff;
+            --gradient-end: #00cf8a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background Animation */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, transparent 20%, var(--primary-bg) 80%),
+                        linear-gradient(45deg, var(--gradient-start) 0%, transparent 40%),
+                        linear-gradient(-45deg, var(--gradient-end) 0%, transparent 40%);
+            opacity: 0.1;
+            animation: backgroundShift 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes backgroundShift {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: var(--secondary-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .input-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            color: var(--text-secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(45, 127, 255, 0.2);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(45, 127, 255, 0.3);
+        }
+
+        .auth-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .auth-links a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .auth-links a:hover {
+            color: var(--accent-hover);
+        }
+
+        .social-login {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .social-login p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .social-login p::before,
+        .social-login p::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .social-login p::before {
+            left: 0;
+        }
+
+        .social-login p::after {
+            right: 0;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icons button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons button:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="authContainer">
+        <!-- Sign In Form -->
+        <div class="auth-form" id="signInForm">
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <h1>TransformoDocs</h1>
+                <p>Sign in to continue</p>
+            </div>
+            
+            <form>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" class="form-control" placeholder="Enter your email">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" class="form-control" placeholder="Enter your password">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn">Sign In</button>
+            </form>
+            
+            <div class="auth-links">
+                <a href="#" onclick="toggleForms()">Don't have an account? Sign Up</a>
+            </div>
+            
+            <div class="social-login">
+                <p>Or continue with</p>
+                <div class="social-icons">
+                    <button><i class="fab fa-google"></i></button>
+                    <button><i class="fab fa-github"></i></button>
+                    <button><i class="fab fa-microsoft"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sign Up Form -->
+        <div class="auth-form" id="signUpForm" style="display: none;">
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <h1>TransformoDocs</h1>
+                <p>Create your account</p>
+            </div>
+            
+            <form>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="name" class="form-control" placeholder="Enter your full name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="signupEmail" class="form-control" placeholder="Enter your email">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="signupPassword" class="form-control" placeholder="Create a password">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn">Sign Up</button>
+            </form>
+            
+            <div class="auth-links">
+                <a href="#" onclick="toggleForms()">Already have an account? Sign In</a>
+            </div>
+            
+            <div class="social-login">
+                <p>Or sign up with</p>
+                <div class="social-icons">
+                    <button><i class="fab fa-google"></i></button>
+                    <button><i class="fab fa-github"></i></button>
+                    <button><i class="fab fa-microsoft"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        
+            // SignIn Form Submission
+            document.querySelector('#signInForm form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+        
+                try {
+                    const response = await fetch('/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ email, password })
+                    });
+        
+                    const data = await response.json();
+        
+                    if (data.status === 'success') {
+                        // Store token and user info
+                        localStorage.setItem('token', data.token);
+                        localStorage.setItem('user_id', data.user_id);
+                        localStorage.setItem('name', data.name);
+                        
+                        // Show success message
+                        alert('Login Successful!');
+                        // Add your redirect logic here
+                    } else {
+                        alert(data.message);
+                    }
+                } catch (error) {
+                    console.error('Login error:', error);
+                    alert('An error occurred during login');
+                }
+            });
+        
+            // SignUp Form Submission
+            document.querySelector('#signInForm form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+        
+                try {
+                    const response = await fetch('/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ email, password })
+                    });
+        
+                    const data = await response.json();
+        
+                    if (data.status === 'success') {
+                        // Store token and user info
+                        localStorage.setItem('token', data.token);
+                        localStorage.setItem('user_id', data.user_id);
+                        localStorage.setItem('name', data.name);
+                        
+                        // Show success message
+                        alert('Login Successful!');
+                        // Add your redirect logic here, e.g.:
+                        // window.location.href = '/dashboard';
+                    } else {
+                        alert(data.message);
+                    }
+                } catch (error) {
+                    console.error('Login error:', error);
+                    alert('An error occurred during login');
+                }
+            });
+        
+            // SignUp Form Submission
+            document.querySelector('#signUpForm form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('signupEmail').value;
+                const password = document.getElementById('signupPassword').value;
+        
+                try {
+                    const response = await fetch('/signup', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ 
+                            name, 
+                            signupEmail: email, 
+                            signupPassword: password 
+                        })
+                    });
+        
+                    const data = await response.json();
+        
+                    if (data.status === 'success') {
+                        // Store token and user info
+                        localStorage.setItem('token', data.token);
+                        localStorage.setItem('user_id', data.user_id);
+                        
+                        // Show success message
+                        alert('Registration Successful!');
+                        // Add your redirect logic here
+                    } else {
+                        alert(data.message);
+                    }
+                } catch (error) {
+                    console.error('Signup error:', error);
+                    alert('An error occurred during registration');
+                }
+            });
+        
+
+        function toggleForms() {
+            const signInForm = document.getElementById('signInForm');
+            const signUpForm = document.getElementById('signUpForm');
+            
+            if (signInForm.style.display === 'none') {
+                signInForm.style.display = 'block';
+                signUpForm.style.display = 'none';
+            } else {
+                signInForm.style.display = 'none';
+                signUpForm.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

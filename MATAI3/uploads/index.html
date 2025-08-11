@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TransformoDocs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/lucide-icons@0.323.0/dist/lucide-icons.min.css" rel="stylesheet">
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes float-delay {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        .animate-float-delay {
+            animation: float-delay 5s ease-in-out infinite;
+        }
+        @keyframes gradient-x {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animate-gradient-x {
+            animation: gradient-x 15s ease infinite;
+            background-size: 200% 200%;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-950 via-black to-blue-900 text-white overflow-x-hidden relative font-['Inter']">
+    <!-- Welcome Section -->
+    <main class="min-h-screen">
+        <div class="container mx-auto px-6 pt-12 pb-20 relative">
+            <!-- Hero Section -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-32">
+                <!-- Left Content -->
+                <div class="ml-[20%] space-y-6 relative z-10">
+                    <h1 class="text-7xl font-bold tracking-tight">
+                        <div class="transform hover:translate-x-2 transition-transform duration-300 text-white/90">
+                            Welcome to
+                        </div>
+                        <div class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-white to-blue-400 bg-size-200 animate-gradient-x">
+                            TransformoDocs
+                        </div>
+                    </h1>
+                    <h2 class="text-4xl font-semibold bg-gradient-to-r from-blue-200 to-white bg-clip-text text-transparent">
+                        Data That Works for You,<br>
+                        Not Against You
+                    </h2>
+                    <div class="mt-8 text-lg text-blue-100/90 leading-relaxed max-w-xl">
+                        <p class="mb-4">
+                            Transform your documents with our powerful platform.
+                        </p>
+                    </div>
+                    
+                    <!-- CTA Button -->
+                    <button id="cta-button" class="group relative px-10 py-5 rounded-full overflow-hidden transition-all duration-500 transform hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-600 via-blue-400 to-blue-600 animate-gradient-x"></div>
+                        <div class="absolute inset-0 opacity-75 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-blue-400/20 to-white/20 backdrop-blur-sm"></div>
+                        <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-white opacity-30 group-hover:opacity-50 blur animate-pulse"></div>
+                        <div class="relative flex items-center justify-center space-x-3 text-white font-bold text-lg">
+                            <i data-lucide="zap" class="w-6 h-6 animate-pulse group-hover:animate-bounce"></i>
+                            <span class="transform group-hover:scale-105 transition-transform">Start Transforming</span>
+                            <i data-lucide="arrow-right" class="transition-all duration-300"></i>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Right Content - Document Icon -->
+                <div class="relative h-full flex items-center justify-center">
+                    <div class="w-full max-w-lg transform hover:scale-105 transition-transform duration-500">
+                        <!-- Document Icon SVG -->
+                        <svg viewBox="0 0 400 400" class="w-full h-full relative z-10">
+                            <defs>
+                                <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#4F46E5;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#60A5FA;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Main document shape -->
+                            <path d="M100 50 L250 50 Q260 50 260 60 L260 340 Q260 350 250 350 L100 350 Q90 350 90 340 L90 60 Q90 50 100 50" 
+                                  fill="url(#iconGradient)"
+                                  class="transform origin-center hover:scale-105 transition-transform duration-500"/>
+                            
+                            <!-- Paperclip -->
+                            <path d="M200 100 Q300 100 300 200 L300 250 Q300 300 250 300 Q200 300 200 250 L200 150"
+                                  stroke="white"
+                                  stroke-width="20"
+                                  fill="none"
+                                  class="transform origin-center hover:rotate-6 transition-transform duration-500"
+                                  stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Elements -->
+            <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-400/20 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-72 h-72 bg-white/10 rounded-full blur-3xl animate-float-delay"></div>
+        </div>
+        
+                    <!DOCTYPE html>
+                    <html lang="en">
+                    <head>
+                        <meta charset="UTF-8">
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                        <title>TransformoDocs - Integrations</title>
+                        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+                    </head>
+                    <body class="bg-gradient-to-br from-blue-950 via-black to-blue-900 text-white min-h-screen p-8">
+                        <section class="max-w-7xl mx-auto">
+                            <!-- Header -->
+                            <div class="text-center mb-16">
+                                <h1 class="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-white to-blue-400">
+                                    Integrations
+                                </h1>
+                                <div class="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-4 rounded-full"></div>
+                            </div>
+                    
+                            <!-- Integration Boxes Grid -->
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <!-- Drag-and-Drop -->
+                                <div class="group relative">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500"></div>
+                                    <div class="relative bg-white/10 backdrop-blur-lg rounded-2xl p-8 h-full border border-white/10 hover:border-blue-400/50 transition-colors duration-300">
+                                        <div class="mb-6">
+                                            <h3 class="text-2xl font-semibold text-blue-300 mb-3">File Management</h3>
+                                            <div class="w-12 h-0.5 bg-gradient-to-r from-blue-500 to-purple-500"></div>
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div class="bg-white/5 rounded-xl p-4 hover:bg-white/10 transition-colors duration-300">
+                                                <p class="text-blue-100/80 text-sm">• Drag-and-drop upload</p>
+                                                <p class="text-blue-100/80 text-sm">• Create, delete, rename folders</p>
+                                                <p class="text-blue-100/80 text-sm">• Multi-select with checkboxes</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                    
+                                <!-- Languages -->
+                                <div class="group relative">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500"></div>
+                                    <div class="relative bg-white/10 backdrop-blur-lg rounded-2xl p-8 h-full border border-white/10 hover:border-purple-400/50 transition-colors duration-300">
+                                        <div class="mb-6">
+                                            <h3 class="text-2xl font-semibold text-purple-300 mb-3">Languages</h3>
+                                            <div class="w-12 h-0.5 bg-gradient-to-r from-purple-500 to-pink-500"></div>
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div class="bg-white/5 rounded-xl p-4 hover:bg-white/10 transition-colors duration-300">
+                                                <p class="text-purple-100/80 text-sm">• Support for 4 languages</p>
+                                                <p class="text-purple-100/80 text-sm">• Real-time translation</p>
+                                                <p class="text-purple-100/80 text-sm">• Multi-language editing</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                    
+                                <!-- Share -->
+                                <div class="group relative">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-pink-500/20 to-blue-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500"></div>
+                                    <div class="relative bg-white/10 backdrop-blur-lg rounded-2xl p-8 h-full border border-white/10 hover:border-pink-400/50 transition-colors duration-300">
+                                        <div class="mb-6">
+                                            <h3 class="text-2xl font-semibold text-pink-300 mb-3">Share Options</h3>
+                                            <div class="w-12 h-0.5 bg-gradient-to-r from-pink-500 to-blue-500"></div>
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div class="bg-white/5 rounded-xl p-4 hover:bg-white/10 transition-colors duration-300">
+                                                <p class="text-pink-100/80 text-sm">• Secure file sharing</p>
+                                                <p class="text-pink-100/80 text-sm">• Permission controls</p>
+                                                <p class="text-pink-100/80 text-sm">• Link sharing</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                    
+                                <!-- Database -->
+                                <div class="group relative">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-green-500/20 to-teal-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500"></div>
+                                    <div class="relative bg-white/10 backdrop-blur-lg rounded-2xl p-8 h-full border border-white/10 hover:border-green-400/50 transition-colors duration-300">
+                                        <div class="mb-6">
+                                            <h3 class="text-2xl font-semibold text-green-300 mb-3">Database</h3>
+                                            <div class="w-12 h-0.5 bg-gradient-to-r from-green-500 to-teal-500"></div>
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div class="bg-white/5 rounded-xl p-4 hover:bg-white/10 transition-colors duration-300">
+                                                <p class="text-green-100/80 text-sm">• Multiple database support</p>
+                                                <p class="text-green-100/80 text-sm">• Auto-sync</p>
+                                                <p class="text-green-100/80 text-sm">• Backup management</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                    
+                                <!-- Reminders -->
+                                <div class="group relative">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500"></div>
+                                    <div class="relative bg-white/10 backdrop-blur-lg rounded-2xl p-8 h-full border border-white/10 hover:border-yellow-400/50 transition-colors duration-300">
+                                        <div class="mb-6">
+                                            <h3 class="text-2xl font-semibold text-yellow-300 mb-3">Reminders</h3>
+                                            <div class="w-12 h-0.5 bg-gradient-to-r from-yellow-500 to-orange-500"></div>
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div class="bg-white/5 rounded-xl p-4 hover:bg-white/10 transition-colors duration-300">
+                                                <p class="text-yellow-100/80 text-sm">• Smart notifications</p>
+                                                <p class="text-yellow-100/80 text-sm">• Custom alerts</p>
+                                                <p class="text-yellow-100/80 text-sm">• Schedule management</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                    
+                                <!-- Web Scraping -->
+                                <div class="group relative">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/20 to-violet-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500"></div>
+                                    <div class="relative bg-white/10 backdrop-blur-lg rounded-2xl p-8 h-full border border-white/10 hover:border-indigo-400/50 transition-colors duration-300">
+                                        <div class="mb-6">
+                                            <h3 class="text-2xl font-semibold text-indigo-300 mb-3">Web Scraping</h3>
+                                            <div class="w-12 h-0.5 bg-gradient-to-r from-indigo-500 to-violet-500"></div>
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div class="bg-white/5 rounded-xl p-4 hover:bg-white/10 transition-colors duration-300">
+                                                <p class="text-indigo-100/80 text-sm">• Automated data extraction</p>
+                                                <p class="text-indigo-100/80 text-sm">• Scheduled scraping</p>
+                                                <p class="text-indigo-100/80 text-sm">• Data processing</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                    
+                                <!-- Talk to AI -->
+                                <div class="group relative">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500"></div>
+                                    <div class="relative bg-white/10 backdrop-blur-lg rounded-2xl p-8 h-full border border-white/10 hover:border-cyan-400/50 transition-colors duration-300">
+                                        <div class="mb-6">
+                                            <h3 class="text-2xl font-semibold text-cyan-300 mb-3">Talk to AI</h3>
+                                            <div class="w-12 h-0.5 bg-gradient-to-r from-cyan-500 to-blue-500"></div>
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div class="bg-white/5 rounded-xl p-4 hover:bg-white/10 transition-colors duration-300">
+                                                <p class="text-cyan-100/80 text-sm">• AI document analysis</p>
+                                                <p class="text-cyan-100/80 text-sm">• Smart suggestions</p>
+                                                <p class="text-cyan-100/80 text-sm">• Process automation</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                    
+                                <!-- Notepad -->
+                                <div class="group relative">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-teal-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500"></div>
+                                    <div class="relative bg-white/10 backdrop-blur-lg rounded-2xl p-8 h-full border border-white/10 hover:border-emerald-400/50 transition-colors duration-300">
+                                        <div class="mb-6">
+                                            <h3 class="text-2xl font-semibold text-emerald-300 mb-3">Notepad</h3>
+                                            <div class="w-12 h-0.5 bg-gradient-to-r from-emerald-500 to-teal-500"></div>
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div class="bg-white/5 rounded-xl p-4 hover:bg-white/10 transition-colors duration-300">
+                                                <p class="text-emerald-100/80 text-sm">• Rich text editor</p>
+                                                <p class="text-emerald-100/80 text-sm">• Real-time collaboration</p>
+                                                <p class="text-emerald-100/80 text-sm">• Version history</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                    
+                                <!-- Audit Log -->
+                                <div class="group relative">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-red-500/20 to-orange-500/20 rounded-2xl blur-xl group-hover:blur-2xl transition-all duration-500"></div>
+                                    <div class="relative bg-white/10 backdrop-blur-lg rounded-2xl p-8 h-full border border-white/10 hover:border-red-400/50 transition-colors duration-300">
+                                        <div class="mb-6">
+                                            <h3 class="text-2xl font-semibold text-red-300 mb-3">Audit Log</h3>
+                                            <div class="w-12 h-0.5 bg-gradient-to-r from-red-500 to-orange-500"></div>
+                                        </div>
+                                        <div class="space-y-4">
+                                            <div class="bg-white/5 rounded-xl p-4 hover:bg-white/10 transition-colors duration-300">
+                                                <p class="text-red-100/80 text-sm">• Activity tracking</p>
+                                                <p class="text-red-100/80 text-sm">• Compliance reporting</p>
+                                                <p class="text-red-100/80 text-sm">• Security monitoring</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </body>
+                    </html>

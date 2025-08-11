@@ -1,0 +1,28 @@
+4.1 Introduction
+
+Protective relaying is one of the several features of the power system design.
+Every part of the power system is protected. The factors affecting the choice of
+protection are type and rating of equipment, location of the equipment, types of faults,
+abnormal conditions and cost.
+
+The protective relaying is used to give an alarm or to cause prompt removal of
+any element of power system from service when that element behaves abnormally.
+The abnormal behaviour of an element might cause damage or interference within
+effective operation of rest of the system. The protective relaying minimises the damage
+to the equipment and interruptions to the service when electrical failure occurs. Along
+with some other equipments the relays help to minimise damage and improve the
+
+The relays are compact and self contained devices which can sense the abnormal
+conditions. Whenever an abnormal condition exists, the relay contacts get closed. This
+inturn closes the trip circuit of a circuit breaker. The circuit breakers are capable of
+disconnecting a faulty element, when they are called upon to do so by the relays.
+Thus entire process includes the operations like occurrence of fault, operation of relay,
+opening of a circuit breaker and removal of faulty element. This entire process is
+automatic and fast, which is possible due to effective protective relaying scheme.
+
+The protective relaying scheme includes protective current transformers, voltage
+transformers, protective relays, time delay relays, auxiliary relays, secondary circuits,
+trip circuits etc. Each component plays its own role, which is very important in the
+overall operation of the scheme. The protective relaying is the team work of all these
+components. The protective relaying also provides the indication of location and type
+of the fault,

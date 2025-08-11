@@ -1,0 +1,32 @@
+import pandas as pa
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+import io
+#update
+#update 1
+
+app = Flask(__name_)
+app.config['UPLOAD_FOLDER'] = os.path.abspath( 'uploads')
+app.config[ 'MAX_CONTENT_LENGTH'] = 16 * 124 * 1024 * 1024 # 16GB m
+
+# Ensure upload folder exists
+
+os.makedirs(app.config[ 'UPLOAD_FOLDER¥], exist_ok=True)
+
+# Set the Poppler path (you may n to adjust this based on your sy
+POPPLER_PATH = r"C: \POpplers24u070@\Library\bin"
+
+MAX_WORKERS = os.cpu_count() # Use all available CPU cores
+CHUNK_SIZE = 10 # Increased chunk size for better parallelism
+
+Codeium: Refactor | Explain | Generate Docstring | X
+
+)BLEMS @ OUTPUT DEBUG CONSOLE TERMINAL PORTS COMMENTS,
+
+.vs/TransDocs/FileContentIndex/eeb79d68-15ae-4c1b-aafb-1b68F447d521.vs
+-vs/TransDocs/FileContentIndex/f57ffafe-fb7c-4330-b5fb-40a69248bd1e.vs
+templates/file_viewer.html
+
+uploads/ABD_4.png
+
+ee

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Additional custom styles if needed */
+        body {
+            background-color: #000;
+        }
+        .edit-profile-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background-color: #3b82f6;
+            color: white;
+            border-radius: 9999px;
+            padding: 0.5rem;
+            cursor: pointer;
+        }
+        #fileInput {
+            display: none;
+        }
+        .profile-container {
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+        }
+        .upload-button {
+            background-color: #4a4a4a;
+            color: #f0f0f0;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .upload-button:hover {
+            background-color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-black min-h-screen">
+    <div class="flex">
+        <!-- Main Profile Content -->
+        <div class="flex-1 p-8">
+            <div class="max-w-3xl mx-auto profile-container rounded-2xl shadow-xl overflow-hidden">
+                <!-- Profile Header -->
+                <div class="relative">
+                    <div class="h-40 bg-gradient-to-r from-blue-900 to-purple-900"></div>
+                    
+                    <!-- Profile Picture -->
+                    <div class="absolute top-24 left-1/2 transform -translate-x-1/2 border-4 border-gray-800 rounded-full">
+                        <img 
+                            id="profileImage"
+                            src="https://via.placeholder.com/200" 
+                            alt="Profile" 
+                            class="w-36 h-36 rounded-full object-cover"
+                        />
+                        <input type="file" id="fileInput" accept=".png">
+                        <button id="editProfileBtn" class="edit-profile-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="text-center mt-20 px-6">
+                    <h1 id="userName" class="text-2xl font-bold text-gray-100">Alex Rodriguez</h1>
+                    <div class="flex justify-center items-center text-gray-400 mt-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2">
+                            <path d="M20 10c0 6-8 0-8 0s-8 6-8 0a8 8 0 0 1 16 0Z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <p id="userLocation">California, United States</p>
+                    </div>
+
+                    <!-- Overview -->
+                    <p id="userOverview" class="text-gray-500 mt-4">Software Engineer | Tech Enthusiast | Travel Lover</p>
+
+                    <!-- Upload Image Section -->
+                    <div class="mt-6 flex justify-center">
+                        <label for="fileInput" class="upload-button flex items-center space-x-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21.2 15v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3m4-7l5-5 5 5M12 4v13"></path>
+                            </svg>
+                            <span>Upload Profile Picture</span>
+                        </label>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex justify-center space-x-4 mt-6">
+                        <button id="connectBtn" class="bg-blue-700 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition-colors">
+                            Connect
+                        </button>
+                        <button id="messageBtn" class="bg-gray-800 text-gray-300 px-6 py-2 rounded-lg hover:bg-gray-700 transition-colors">
+                            Message
+                        </button>
+                    </div>
+
+                    <!-- Profile Sections -->
+                    <div class="grid grid-cols-3 gap-4 mt-8 border-t border-gray-800 pt-6">
+                        <div id="tasksSection" class="text-center hover:bg-gray-900 p-4 rounded-lg cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto text-blue-600">
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                            </svg>
+                            <h3 class="mt-2 font-semibold text-gray-100">Tasks</h3>
+                            <p class="text-sm text-gray-500">Manage your tasks</p>
+                        </div>
+                        
+                        <div id="settingsSection" class="text-center hover:bg-gray-900 p-4 rounded-lg cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto text-green-600">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                            <h3 class="mt-2 font-semibold text-gray-100">Account Settings</h3>
+                            <p class="text-sm text-gray-500">Customize your profile</p>
+                        </div>
+                        
+                        <div id="helpSection" class="text-center hover:bg-gray-900 p-4 rounded-lg cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7e22ce" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto text-purple-600">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                            <h3 class="mt-2 font-semibold text-gray-100">Help</h3>
+                            <p class="text-sm text-gray-500">Get support</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // User data object
+        const userData = {
+            name: "Alex Rodriguez",
+            state: "California",
+            country: "United States",
+            profileImage: "https://via.placeholder.com/200",
+            overview: "Software Engineer | Tech Enthusiast | Travel Lover"
+        };
+
+        // Function to update user profile
+        function updateUserProfile() {
+    document.getElementById('userName').textContent = userData.name;
+    document.getElementById('userLocation').textContent = `${userData.state}, ${userData.country}`; // Fixed template literals
+    document.getElementById('userOverview').textContent = userData.overview;
+    document.getElementById('profileImage').src = userData.profileImage;
+}
+
+        // Function to handle profile picture upload
+        function handleProfilePictureUpload() {
+            const fileInput = document.getElementById('fileInput');
+            const profileImage = document.getElementById('profileImage');
+            const editProfileBtn = document.getElementById('editProfileBtn');
+
+            // Trigger file input when pencil icon is clicked
+            editProfileBtn.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            // Handle file selection
+            fileInput.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (file) {
+                    // Check file type (strictly PNG)
+                    if (file.type !== 'image/png') {
+                        alert('Please select only PNG files.');
+                        return;
+                    }
+
+                    // Check file size (limit to 5MB)
+                    if (file.size > 5 * 1024 * 1024) {
+                        alert('Image size should be less than 5MB.');
+                        return;
+                    }
+
+                    // Create a FileReader to read the image
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        // Update profile image
+                        profileImage.src = e.target.result;
+                        userData.profileImage = e.target.result;
+                    };
+
+                    // Read the image file
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // Rest of the previous JavaScript remains the same
+        // Event listeners for interactive sections
+        function initializeEventListeners() {
+            const sections = [
+                { id: 'connectBtn', message: 'Connection request sent!' },
+                { id: 'messageBtn', message: 'Message functionality coming soon!' },
+                { id: 'settingsSection', message: 'Account settings section clicked!' },
+                { id: 'helpSection', message: 'Help section clicked!' }
+            ];
+
+            sections.forEach(section => {
+                const element = document.getElementById(section.id);
+                if (element) {
+                    element.addEventListener('click', () => {
+                        alert(section.message);
+                    });
+                }
+            });
+        }
+
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUserProfile();
+            initializeEventListeners();
+            handleProfilePictureUpload();
+        });
+    </script>
+</body>
+</html>
